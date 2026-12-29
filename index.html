@@ -216,13 +216,12 @@ body.semlogin nav.tabs,body.semlogin .top button{display:none}
    Console do Firebase → ⚙ Configurações do projeto → Seus apps → </> Web
    ===================================================================== */
 const firebaseConfig = {
-  apiKey: "AIzaSyCw2e98Q7glwVRHi6tJf3KFlNzfY0bO_eM",
-  authDomain: "kfit-1d80a.firebaseapp.com",
-  projectId: "kfit-1d80a",
-  storageBucket: "kfit-1d80a.firebasestorage.app",
-  messagingSenderId: "671369031697",
-  appId: "1:671369031697:web:f4fd613e48a190ea9841b0",
-  measurementId: "G-5F2GPE23Q7"
+  apiKey: "COLE_SUA_API_KEY_AQUI",
+  authDomain: "SEU-PROJETO.firebaseapp.com",
+  projectId: "SEU-PROJETO",
+  storageBucket: "SEU-PROJETO.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:0000000000000000"
 };
 /* ===================================================================== */
 
@@ -265,7 +264,7 @@ if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("COLE_")) {
   const assets = { upload: async file => {
     if (!storage) throw { message: "Firebase Storage não configurado. Use um link de GIF." };
     const u = auth.currentUser; if (!u) throw { message: "Entre na sua conta para enviar arquivos." };
-    const path = `users/${u.uid}/gifs/${Date.now()}-${(file.name || "exercicio.gif").replace(/[^\w.-]/g, "_")}`;
+    const path = `catalogo/gifs/${Date.now()}-${(file.name || "exercicio.gif").replace(/[^\w.-]/g, "_")}`;
     const r = sRef(storage, path);
     await uploadBytes(r, file, { contentType: file.type || "image/gif" });
     return { id: path, url: await getDownloadURL(r) };
@@ -398,11 +397,22 @@ const S={auth:{modo:'entrar',email:'',senha:'',nome:'',msg:'',busy:false},status
  tf:Object.assign({unilateral:false,ex2:'',uni2:false,carga2:'',reps2:'',drops:[{c:'',r:''},{c:'',r:''},{c:'',r:''}],academia:'',grupo:'Dorsal',exercicio:'',metodo:METODOS[0],categoria:'Aquecimento',carga:'',reps:'',descanso:90},LS.get('tf',{})),
  novoEx:'',nf:{tipo:defTipo(),food:null,q:'',modo:'base',qtd:'100'},cf:{med:'g'},nw:{open:false,nome:'',med:'g',p:'',c:'',g:'',k:'',un:'',unQ:'',busy:false,msg:'',lido:false},showCustom:false,
  hist:{modo:'Mês',dia:today(),mes:today().slice(0,7),ini:shift(today(),-29),fim:today(),aba:'Treino',academia:'',grupo:'',docs:[],loading:true},
- freq:{modo:'Mês',ref:today()},edEx:null,cdo:{tipo:'Esteira',min:'',kcal:''},fichas:[],extras:{porcoes:{},combos:[],academias:[],midia:{}},novaAcad:null,refTab:{key:'',aba:'pri'},exAberto:false,escolherEx:false,formAberto:false,tab:null,carne:Object.assign({open:false,animal:'Suína',corte:'',preparo:'Grelhado (frigideira)'},LS.get('carne',{}),{open:false}),modal:null,fichaItem:null,novoPorcao:'',porcEdit:false,rel:{tipo:'Detalhado',ini:shift(today(),-6),fim:today(),inc:{Treinos:true,'Alimentação':true,'Água':true,Energia:true},docs:null,busy:false,msg:''},last:{key:'',data:undefined}};
+ freq:{modo:'Mês',ref:today()},edEx:null,cdo:{tipo:'Esteira',min:'',kcal:''},fichas:[],extras:{porcoes:{},combos:[],academias:[],midia:{}},cat:{exercicios:{},midia:{},porcoes:{}},catOk:false,novaAcad:null,refTab:{key:'',aba:'pri'},exAberto:false,escolherEx:false,formAberto:false,tab:null,carne:Object.assign({open:false,animal:'Suína',corte:'',preparo:'Grelhado (frigideira)'},LS.get('carne',{}),{open:false}),modal:null,fichaItem:null,novoPorcao:'',porcEdit:false,rel:{tipo:'Detalhado',ini:shift(today(),-6),fim:today(),inc:{Treinos:true,'Alimentação':true,'Água':true,Energia:true},docs:null,busy:false,msg:''},last:{key:'',data:undefined}};
 const saveTf=()=>{const{carga,reps,rir,...rest}=S.tf;LS.set('tf',rest)};
 
 /* ================= armazenamento (Firebase Firestore, via adaptador) ================= */
 let FB=null;
+/* Administrador único: só ele edita o catálogo (exercícios, GIFs, dicas e porções) em catalogo/config */
+const ADMIN_UID='PHivjKFjuXNyYrXBsLS7CSoJBNw2';
+const isAdmin=()=>!!S.uid&&S.uid===ADMIN_UID;
+let catRef=null;
+function persistCat(){if(catRef&&isAdmin())persist(catRef,{...S.cat,atualizadoEm:new Date().toISOString()})}
+/* move para o catálogo o que o admin tinha salvo na conta pessoal (GIFs, dicas, porções, exercícios próprios) */
+function migraCatalogo(){if(!isAdmin()||!S.catOk||!S.indice||!S.extras)return false;const C=S.cat,X=S.extras;let mud=false,mudX=false;
+ Object.entries(X.midia||{}).forEach(([k,v])=>{if(!C.midia[k]){C.midia[k]=v;mud=true}});if(Object.keys(X.midia||{}).length){X.midia={};mudX=true}
+ Object.entries(X.porcoes||{}).forEach(([k,v])=>{if(!C.porcoes[k]){C.porcoes[k]=v;mud=true}});if(Object.keys(X.porcoes||{}).length){X.porcoes={};mudX=true}
+ const base=new Set(Object.values(EXERCICIOS).flat().map(nk));Object.entries(S.indice.exercicios||{}).forEach(([n,e])=>{if(!base.has(nk(n))&&!C.exercicios[n]){C.exercicios[n]=e.grupo||'Dorsal';mud=true}});
+ if(mud)persistCat();if(mudX)persistExtras();return true}
 let sampleFn=null,canPhoto=false,dlCap=null,fichasCol=null,extrasRef=null;
 let db=null,base,diasCol,idxRef,unDay=null,unHist=null;
 const queue={},pend={};
@@ -455,6 +465,9 @@ function subHist(){
   let migrou=false;idxRef.onSnapshot(s=>{if(pend[idxRef.path]>0)return;const I=s.exists?clone(s.data()):{};I.dias=I.dias||{};I.exercicios=I.exercicios||{};S.indice=I;render();if(s.exists&&I.v!==2&&!migrou&&!importing){migrou=true;rebuildIndex().catch(()=>{migrou=false})}},onErr);
   fichasCol.onSnapshot(s=>{S.fichas=s.docs.filter(d=>d.exists).map(d=>({id:d.id,...clone(d.data())})).sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'));render()},onErr);
   extrasRef.onSnapshot(s=>{if(pend[extrasRef.path]>0)return;const x=s.exists?clone(s.data()):{};S.extras={porcoes:x.porcoes||{},combos:x.combos||[],academias:x.academias||[],midia:x.midia||{},tema:x.tema||''};if(x.tema){try{localStorage.setItem('dp_tema',JSON.stringify(x.tema))}catch(e){}}aplicaTema();render()},onErr);
+  catRef=db.doc('catalogo/config');
+  catRef.onSnapshot(s=>{if(pend[catRef.path]>0)return;const x=s.exists?clone(s.data()):{};S.cat={exercicios:x.exercicios||{},midia:x.midia||{},porcoes:x.porcoes||{}};S.catOk=true;render()},e=>{S.catOk=true;console.warn('catálogo:',e&&e.code)});
+  {const t=setInterval(()=>{if(migraCatalogo())clearInterval(t)},1500)}
   subDay();if(S.view==='historico')subHist();
   setTimeout(()=>{const t=setInterval(()=>{if(S.perfil&&S.indice&&S.indice.v===2&&!importing){clearInterval(t);runMigracoes()}},500)},1500);
   dlCap=FB.downloads;sampleFn=null;canPhoto=false;
@@ -480,8 +493,8 @@ function autoLivre(n){n=norm(n);if(/maquina|polia|smith|cabo|crossover|leg press
 const isLivre=ex=>{const o=S.perfil&&S.perfil.pesoLivre;return o&&ex in o?!!o[ex]:autoLivre(ex)};
 function idxLocais(e){return e&&e.locais||{}}
 const nk=n=>norm(n).replace(/\b(com|na|no|de|da|do|c\/)\b/g,'').replace(/[^a-z0-9]+/g,'');
-function catalogo(g){const used=new Set(Object.keys(S.indice.exercicios).map(nk));return (EXERCICIOS[g]||[]).filter(n=>!used.has(nk(n))||S.indice.exercicios[n])}
-function allExercises(){const m={};Object.keys(EXERCICIOS).forEach(g=>catalogo(g).forEach(n=>m[n]=g));Object.entries(S.indice.exercicios).forEach(([n,e])=>{if(!m[n])m[n]=e.grupo||'Dorsal'});return m}
+function catalogo(g){const used=new Set(Object.keys(S.indice.exercicios).map(nk)),extra=Object.entries((S.cat&&S.cat.exercicios)||{}).filter(([,gg])=>gg===g).map(([n])=>n);return uniq([...(EXERCICIOS[g]||[]),...extra]).filter(n=>!used.has(nk(n))||S.indice.exercicios[n])}
+function allExercises(){const m={};uniq([...Object.keys(EXERCICIOS),...Object.values((S.cat&&S.cat.exercicios)||{})]).forEach(g=>catalogo(g).forEach(n=>m[n]=g));Object.entries(S.indice.exercicios).forEach(([n,e])=>{if(!m[n])m[n]=e.grupo||'Dorsal'});return m}
 const sumM=rs=>rs.reduce((a,r)=>({proteina:a.proteina+r.proteina,carboidratos:a.carboidratos+r.carboidratos,gorduras:a.gorduras+r.gorduras,calorias:a.calorias+r.calorias}),{proteina:0,carboidratos:0,gorduras:0,calorias:0});
 const best=ss=>ss.reduce((b,s)=>!b||s.cargaKg>b.cargaKg||(s.cargaKg===b.cargaKg&&s.repeticoes>b.repeticoes)?s:b,null);
 const byTs=(a,b)=>(a.timestamp||'')<(b.timestamp||'')?-1:1;
@@ -708,7 +721,8 @@ function vBiblioteca(){const L=S.libView,am=allExercises(),q=norm((L.q||'').trim
  if(q&&!L.g){const xs=ord(Object.keys(am).filter(x=>norm(x+' '+am[x]).includes(q)));
   return `<div class="row" style="margin:0 0 10px">${voltar}</div><h1>Exercícios</h1><p class="sub">${xs.length} ${xs.length===1?'resultado':'resultados'}</p><section class="card" style="padding:10px">${busca}</section>${lista(xs)}`}
  if(L.g){const xs=ord(Object.keys(am).filter(x=>am[x]===L.g&&(!q||norm(x).includes(q))));
-  return `<div class="row" style="margin:0 0 10px">${voltar}</div><div class="flex" style="gap:12px;align-items:center;margin-bottom:4px">${corpoSvg(L.g,34)}<h1 style="margin:0">${esc(L.g)}</h1></div><p class="sub">${xs.length} exercícios · mais usados primeiro · o número mostra quantos treinos você fez</p><section class="card" style="padding:10px">${busca}</section>${lista(xs)}`}
+  return `<div class="row" style="margin:0 0 10px">${voltar}</div><div class="flex" style="gap:12px;align-items:center;margin-bottom:4px">${corpoSvg(L.g,34)}<h1 style="margin:0">${esc(L.g)}</h1></div><p class="sub">${xs.length} exercícios · mais usados primeiro · o número mostra quantos treinos você fez</p><section class="card" style="padding:10px">${busca}</section>
+  ${isAdmin()?`<section class="card"><b>Adicionar exercício ao catálogo</b><div class="flex mt" style="gap:8px"><input class="in" id="libNovo" placeholder="Nome do exercício" autocomplete="off"><button class="btn pri" data-act="libAdd" style="flex:none">Adicionar</button></div><p class="small muted" style="margin:6px 0 0">Fica disponível para todos os usuários em ${esc(L.g)}.</p></section>`:''}${lista(xs)}`}
  const grupos=[...GRUPOS,...new Set(Object.values(am).filter(g=>!GRUPOS.includes(g)))];
  return `<div class="row" style="margin:0 0 10px">${voltar}</div><h1>Exercícios</h1><p class="sub">Toque num grupo para ver os exercícios, GIFs e recordes</p><section class="card" style="padding:10px">${busca}</section>
  <section class="card" style="padding:4px 14px"><ul class="list">${grupos.map(g=>{const n=Object.values(am).filter(x=>x===g).length;return n?`<li data-act="libGrupo" data-v="${esc(g)}" style="cursor:pointer;padding:10px 0"><span style="display:flex;align-items:center;justify-content:center;width:56px;height:64px;border-radius:14px;background:var(--s2);flex:none">${corpoSvg(g,40)}</span><div class="grow"><b style="font-size:17px">${esc(g)}</b><div class="small muted">${n} exercícios</div></div><span class="muted" style="font-size:20px">›</span></li>`:''}).join('')}</ul></section>`}
@@ -1048,7 +1062,7 @@ const EX_POR=(()=>{const m={},a=(p,l)=>l.forEach(n=>m[n]=p);
  a('Braquial / braquiorradial',['Rosca martelo','Rosca martelo barra romana','Rosca martelo na polia com corda','Rosca alternada + rosca martelo','Rosca inversa barra w']);
  a('Antebraço',['Flexão de punho']);a('Glúteo médio',['Cadeira abdutora']);a('Sóleo',['Panturrilha sentado']);
  a('Infra',['Abdominal infra (elevação de pernas)']);a('Oblíquos',['Oblíquo na polia']);a('Core / estabilização',['Prancha','Roda abdominal']);return m})();
-function porcaoDe(nome,grupo){if(!nome)return '';const o=S.extras.porcoes||{};grupo=grupo||allExercises()[nome]||S.tf.grupo;const L=PORCOES[grupo]||[];
+function porcaoDe(nome,grupo){if(!nome)return '';const o=(S.cat&&S.cat.porcoes)||{};grupo=grupo||allExercises()[nome]||S.tf.grupo;const L=PORCOES[grupo]||[];
  if(o[nome]&&(!L.length||L.includes(o[nome])))return o[nome];if(EX_POR[nome]&&(!L.length||L.includes(EX_POR[nome])))return EX_POR[nome];
  const n=norm(nome),has=p=>L.includes(p)?p:null;
  const g=(/inclinad/.test(n)&&has('Superior'))||(/declinad|paralela|mergulho/.test(n)&&has('Inferior'))||(/eleva.*lateral|remada alta/.test(n)&&has('Lateral'))||(/frontal|desenvolv/.test(n)&&has('Anterior'))||(/invers|face pull/.test(n)&&has('Posterior'))
@@ -1143,7 +1157,7 @@ function modalHTML(){const M=S.modal;if(!M)return '';let b='';
     :(M.hist===undefined?'<p class="small muted">Carregando histórico…</p>':`<div class="chips">${[['carga','Maior carga'],['rm','1RM estimado']].map(([k,l])=>`<button class="chip ${k===(M.met||'carga')?'act':''}" data-act="exMet" data-v="${k}">${l}</button>`).join('')}</div>
      ${lineChart([...M.hist].reverse().map(h=>({d:h.d,v:(M.met||'carga')==='rm'?h.rm:h.c})),(M.met||'carga')==='rm'?'1RM estimado':'Maior carga válida')}
      <p class="small muted" style="margin:0 0 12px">${(M.met||'carga')==='rm'?'1RM estimado pela fórmula de Epley: carga × (1 + reps ÷ 30), melhor série válida de cada dia.':'Maior carga em série válida de cada dia treinado.'}</p>${histHTML(M)}`)}</div>
-   <button class="btn full" data-act="exInfoEdit" style="margin-top:16px">${m.gif||m.dica?'Editar GIF / dica':'Configurar GIF / dica'}</button>`}}
+   ${isAdmin()?`<button class="btn full" data-act="exInfoEdit" style="margin-top:16px">${m.gif||m.dica?'Editar GIF / dica':'Configurar GIF / dica'}</button>`:''}`}}
 
  else if(M.tipo==='calc'){b=calcHTML(M)}
  else if(M.tipo==='saude'){b=`<h3 style="margin:0 0 6px;padding-right:34px">Dados para o Apple Saúde · ${esc(br(M.dt||''))}</h3><p class="small muted" style="margin:0 0 10px">Não consegui copiar automaticamente. O texto abaixo já está selecionado: toque em Copiar no menu do iPhone e depois rode o Atalho do Saúde.</p>
@@ -1274,7 +1288,7 @@ function refCard(){
  <div class="small muted" style="margin-top:8px">${localTxt(r)} · ${esc(r.metodo||'')}${aba==='ref'?' · <span style="color:var(--yel)">máquina diferente: use como ponto de partida</span>':''}</div>
  ${vs.length?`<div class="rchips">${vs.map(o=>`<button class="rchip ${(+o.x.cargaKg||0)===mx?'top':''}" data-act="refFill" data-v="${aba}|${o.i}" aria-label="Usar ${kg(o.x.cargaKg)} kg × ${o.x.repeticoes}">${kg(o.x.cargaKg)} × ${o.x.repeticoes}${o.x.unilateral?'<small>UNI</small>':''}${o.x.drops?'<small>DROP</small>':''}${o.x.rir!=null?`<small style="background:rgba(244,180,0,.18);color:var(--yel)">RIR ${+o.x.rir>=3?'3+':o.x.rir}</small>`:''}</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">Toque numa série para preencher carga, reps e execução.${mx!==null?' <span style="color:var(--red)">Destaque = maior carga.</span>':''}</p>`:'<p class="small muted" style="margin:8px 0 0">Nenhuma série válida nesse dia.</p>'}
  ${sugestao(cur.series)}</section>`}
-const midiaDe=n=>((S.extras&&S.extras.midia)||{})[n]||null;
+const midiaDe=n=>((S.cat&&S.cat.midia)||{})[n]||null;
 const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
 function thumb(n,sz=44){const m=midiaDe(n);return `<button class="thumb" data-act="exInfo" data-v="${esc(n)}" style="width:${sz}px;height:${sz}px" aria-label="Ver execução: ${esc(n)}">${m&&m.gif?`<img src="${esc(m.gif)}" alt="" loading="lazy">`:PLAY}</button>`}
 async function enviarGif(file){const M=S.modal;if(!M||M.tipo!=='exinfo'||!file)return;
@@ -1307,7 +1321,7 @@ function editExForm(xs){const E=S.edEx,am=allExercises();
  const livre=isLivre(E.nome==='__novo'?E.novo:E.nome);
  return `<section class="card" style="border-color:var(--yel)"><div class="row" style="margin-bottom:8px"><b>Editar exercício</b><span class="small muted">${xs.length} ${xs.length===1?'série preservada':'séries preservadas'}</span></div>
  <p class="small muted" style="margin:0 0 10px">Era: <b style="color:var(--ink)">${esc(E.from)}</b>. Cargas, repetições e categorias continuam iguais.</p>
- <label class="lbl" for="edNome">Exercício correto</label><select class="in" id="edNome">${groups}<option value="__novo"${E.nome==='__novo'?' selected':''}>+ Novo exercício…</option></select>
+ <label class="lbl" for="edNome">Exercício correto</label><select class="in" id="edNome">${groups}${isAdmin()?`<option value="__novo"${E.nome==='__novo'?' selected':''}>+ Novo exercício…</option>`:''}</select>
  ${E.nome==='__novo'?`<div class="g2 mt"><input class="in" id="edNovo" placeholder="Nome do exercício" value="${esc(E.novo)}"><select class="in" id="edGrupo">${opt(GRUPOS,E.grupo)}</select></div>`:''}
  <div class="g2 mt"><div><label class="lbl" for="edMetodo">Método</label><select class="in" id="edMetodo">${opt(uniq([...METODOS,E.metodo]),E.metodo)}</select></div><div><label class="lbl" for="edAcad">Academia</label><select class="in" id="edAcad">${opt(uniq([...academias(),E.academia]),E.academia)}</select></div></div>
  <div class="mt"><span class="lbl">Execução${E.uni==='misto'?' <span style="color:var(--yel)">(hoje está misto: escolha para aplicar a todas)</span>':''}</span>${seg(['Bilateral','Unilateral'],E.uni,'edUni')}<p class="small muted" style="margin:6px 0 0">Unilateral: a carga é por lado e o volume conta os dois lados.</p></div>
@@ -1379,11 +1393,11 @@ function vTreino(){
  ${timer}
  ${picking?`<section class="card"><b>Escolher exercício</b>
  <div class="mt"><span class="lbl">Grupo muscular</span><div class="chips">${GRUPOS.map(g=>`<button class="chip ${g===tf.grupo?'act':''}" data-act="grupo" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div></div>
- <div class="mt"><label class="lbl" for="exercicio">Exercício</label><select class="in" id="exercicio"><option value="">Selecione…</option>${opt(ops,tf.exercicio)}<option value="__novo"${tf.exercicio==='__novo'?' selected':''}>+ Novo exercício…</option></select>
+ <div class="mt"><label class="lbl" for="exercicio">Exercício</label><select class="in" id="exercicio"><option value="">Selecione…</option>${opt(ops,tf.exercicio)}${isAdmin()?`<option value="__novo"${tf.exercicio==='__novo'?' selected':''}>+ Novo exercício…</option>`:''}</select>
  ${tf.exercicio==='__novo'?`<input class="in mt" id="novoEx" placeholder="Nome do exercício" value="${esc(S.novoEx)}"><div class="mt"><span class="lbl">Porção / foco muscular</span><div class="chips">${(PORCOES[tf.grupo]||[]).map(p=>`<button class="chip ${p===(S.novoPorcao||PORCOES[tf.grupo][0])?'act':''}" data-act="novoPorc" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`:''}</div>
  ${nome&&tf.exercicio!=='__novo'?'<button class="btn full mt" data-act="exEscolhido">Continuar com este exercício</button>':''}</section>`:''}
  ${nome&&!picking?`<section class="card" style="padding-top:2px">
- ${nome&&tf.exercicio!=='__novo'?`<div class="flex mt" style="gap:12px;align-items:center">${thumb(nome,56)}<div class="grow"><b style="font-size:17px;display:block" class="trunc">${esc(nome)}</b><span class="small muted">${midiaDe(nome)?'Toque na imagem para ver a execução':'Toque no ▶ para ver ou cadastrar a execução'}</span></div></div><div class="row mt" style="margin-bottom:0;align-items:center"><span class="small">Foco: ${tagP(nome,tf.grupo)} <button class="linkbtn" data-act="porcEdit">alterar</button></span><button class="btn" data-act="trocar" style="min-height:40px;padding:8px 12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Trocar / Ocupado</button></div>
+ ${nome&&tf.exercicio!=='__novo'?`<div class="flex mt" style="gap:12px;align-items:center">${thumb(nome,56)}<div class="grow"><b style="font-size:17px;display:block" class="trunc">${esc(nome)}</b><span class="small muted">${midiaDe(nome)?'Toque na imagem para ver a execução':(isAdmin()?'Toque no ▶ para ver ou cadastrar a execução':'Toque no ▶ para ver a execução')}</span></div></div><div class="row mt" style="margin-bottom:0;align-items:center"><span class="small">Foco: ${tagP(nome,tf.grupo)} <button class="linkbtn" data-act="porcEdit"${isAdmin()?"":" hidden"}>alterar</button></span><button class="btn" data-act="trocar" style="min-height:40px;padding:8px 12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Trocar / Ocupado</button></div>
  <div class="flex mt" style="gap:8px"><button class="chip" data-act="calcOpen" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadoras</button></div>
  ${S.porcEdit?`<div class="chips mt">${(PORCOES[tf.grupo]||[]).map(p=>`<button class="chip ${p===porcaoDe(nome,tf.grupo)?'act':''}" data-act="porcSet" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}`:''}
  </section>`:''}
@@ -1500,7 +1514,7 @@ function vConfig(){
   <div class="g2 mt">${MEDIDAS.map(([k,l])=>`<div><label class="lbl" for="md_${k}">${l} (cm)</label><input class="in num" id="md_${k}" inputmode="decimal" placeholder="—" value="${cur[k]!=null?String(cur[k]).replace('.',','):''}"></div>`).join('')}</div>
   <button class="btn pri full mt" data-act="saveMedidas">Salvar medidas</button>
   ${ks.length?`<ul class="list mt">${ks.slice(0,8).map((k,i)=>{const v=md[k],ant=md[ks[i+1]]||{};return `<li><span class="num small" style="width:72px">${br(k)}</span><span class="grow small">${MEDIDAS.filter(([f])=>v[f]!=null).map(([f,l])=>{const dlt=ant[f]!=null?r1(v[f]-ant[f]):null;return `${l} <b class="num" style="font-size:16px">${String(v[f]).replace('.',',')}</b>${dlt?` <span style="color:${dlt<0?'var(--ok)':'var(--yel)'}">${dlt>0?'+':''}${String(dlt).replace('.',',')}</span>`:''}`}).join(' · ')}</span><button class="del" data-act="delMedida" data-v="${esc(k)}" aria-label="Apagar medidas de ${br(k)}">×</button></li>`}).join('')}</ul>`:''}</section>`})()}
- <section class="card"><h3>Conta</h3><div class="flex" style="gap:12px;align-items:center"><div class="grow"><b>${esc((S.conta&&S.conta.nome)||p.nome||'Minha conta')}</b><div class="small muted">${esc((S.conta&&S.conta.email)||'')}</div></div><button class="btn" data-act="sair" style="flex:none">Sair</button></div></section>
+ <section class="card"><h3>Conta</h3><div class="flex" style="gap:12px;align-items:center"><div class="grow"><b>${esc((S.conta&&S.conta.nome)||p.nome||'Minha conta')}</b><div class="small muted">${esc((S.conta&&S.conta.email)||'')}${isAdmin()?' · <b style="color:var(--red)">Administrador do catálogo</b>':''}</div></div><button class="btn" data-act="sair" style="flex:none">Sair</button></div></section>
  <section class="card"><h3>Seus dados</h3><p class="muted" style="margin:0">Seus dados ficam na sua conta, separados das outras pessoas. Entre com o mesmo login no celular ou no computador e tudo aparece sincronizado.</p>
  <div class="g2 mt"><button class="btn" data-act="bkExp">Fazer backup (.json)</button><label class="btn" for="bkFile" style="display:flex;align-items:center;justify-content:center">Importar backup</label></div><input type="file" id="bkFile" accept="application/json,.json" style="display:none">
  ${S.bk?`<div class="card mt" style="background:var(--s2)"><b>Importar ${S.bk.nDias} dias, ${S.bk.nFichas} fichas e o perfil?</b><p class="small muted" style="margin:6px 0 10px">Dias com a mesma data serão substituídos pelos do backup. GIFs que estão na pasta gifs/ do site continuam aparecendo.</p><div class="g2"><button class="btn" data-act="bkCancel">Cancelar</button><button class="btn pri" data-act="bkOk" ${S.bk.busy?'disabled':''}>${S.bk.busy?'Importando…':'Importar'}</button></div></div>`:''}
@@ -1601,7 +1615,7 @@ const acts={
   mutateDay(d=>recs.forEach(r=>d.series.push({...r,data:d.data})),true);
   if(S.day)checkPR(recs.map(r=>({...r})),S.day.data);tf.rir='';
   if(dropMode()){tf.drops=tf.drops.map(()=>({c:'',r:dropReps(tf.metodo)}));render()}
-  if(S.tf.exercicio==='__novo'){const p=S.novoPorcao||(PORCOES[S.tf.grupo]||[])[0];if(p){S.extras.porcoes=S.extras.porcoes||{};S.extras.porcoes[nome]=p;persistExtras()}S.tf.exercicio=nome;S.novoEx='';S.novoPorcao='';saveTf();render()}
+  if(S.tf.exercicio==='__novo'){const p=S.novoPorcao||(PORCOES[S.tf.grupo]||[])[0];if(isAdmin()){S.cat.exercicios[nome]=S.tf.grupo;if(p)S.cat.porcoes[nome]=p;persistCat()}S.tf.exercicio=nome;S.novoEx='';S.novoPorcao='';saveTf();render()}
   toast(`Série ${S.tf.categoria} salva`)},
  edExOpen:v=>{const d=S.day;if(!d)return;const g={};[...d.series].sort(byTs).forEach(s=>(g[s.nomeExercicio]=g[s.nomeExercicio]||[]).push(s));const e=Object.entries(g)[+v];if(!e)return;const x=e[1][0];
   S.edEx={escopo:'Só este dia',from:e[0],nome:e[0],novo:'',grupo:x.grupoMuscular,metodo:x.metodo,academia:x.academia,maquina:x.maquina||'',uni:e[1].some(s=>s.unilateral)?(e[1].every(s=>s.unilateral)?'Unilateral':'misto'):'Bilateral'};render()},
@@ -1624,8 +1638,8 @@ const acts={
   if(f&&S.fichaItem!=null){const sb=subsGet(),orig=(f.itens[S.fichaItem]||{}).exercicio;if(v===orig)delete sb[S.fichaItem];else sb[S.fichaItem]=v;LS.set(subsKey(),sb)}
   S.tf.grupo=am[v]||S.tf.grupo;S.tf.exercicio=v;S.tf.maquina='';S.novoEx='';S.autoMet=v;S.metodoAuto=null;
   saveTf();S.modal=null;S.last.key='';render();toast(`Hoje: ${cur} → ${v}`)},
- porcEdit:()=>{S.porcEdit=!S.porcEdit;render()},
- porcSet:v=>{const n=exName();if(!n)return;S.extras.porcoes=S.extras.porcoes||{};S.extras.porcoes[n]=v;persistExtras();S.porcEdit=false;render()},
+ porcEdit:()=>{if(!isAdmin())return;S.porcEdit=!S.porcEdit;render()},
+ porcSet:v=>{const n=exName();if(!n||!isAdmin())return;S.cat.porcoes[n]=v;persistCat();S.porcEdit=false;render()},
  novoPorc:v=>{S.novoPorcao=v;render()},
  fichaNova:()=>{S.modal={tipo:'ficha',f:{nome:'',itens:[]},add:{grupo:S.tf.grupo||'Dorsal',ex:'',metodo:METODOS[0],validas:'3',ex2:''}};render()},
  fichaEdit:v=>{const f=S.fichas.find(x=>x.id===v);if(!f)return;S.modal={tipo:'ficha',f:clone(f),add:{grupo:S.tf.grupo||'Dorsal',ex:'',metodo:METODOS[0],validas:'3',ex2:''}};render()},
@@ -1655,6 +1669,9 @@ const acts={
  tema:v=>{if(!TEMAS[v])return;S.extras.tema=v;try{localStorage.setItem('dp_tema',JSON.stringify(v))}catch(e){}aplicaTema();persistExtras();render();toast(`Tema ${TEMAS[v].n} aplicado`)},
  libAbrir:()=>{S.libView={g:'',q:''};render();topo()},
  libFechar:()=>{S.libView=null;render();topo()},
+ libAdd:()=>{if(!isAdmin()||!S.libView||!S.libView.g)return;const el=$('#libNovo'),n=((el&&el.value)||'').trim().replace(/\s+/g,' ');if(!n){toast('Digite o nome do exercício');return}
+  const ja=Object.keys(allExercises()).find(x=>nk(x)===nk(n));if(ja){toast(`“${ja}” já existe no catálogo`);return}
+  S.cat.exercicios[n]=S.libView.g;persistCat();render();toast(`“${n}” adicionado ao catálogo`)},
  libGrupo:v=>{S.libView={g:v,q:''};render();topo()},
  exRecs:v=>{S.modal=null;S.libView=null;S.recView=true;S.recEx=v;S.recLoc='*';go('treino');topo()},
  exRegistrar:v=>{const g=allExercises()[v],tf=S.tf;S.modal=null;S.libView=null;S.recView=false;tf.grupo=g||tf.grupo;tf.exercicio=v;tf.maquina='';tf.ex2='';S.fichaItem=null;S.autoMet=v;S.metodoAuto=null;S.exAberto=true;S.escolherEx=false;S.tab=null;S.last.key='';applyDropReps();saveTf();go('treino');topo()},
@@ -1718,12 +1735,12 @@ const acts={
   saveTf();render();toast(`Preenchido: ${kg(x.cargaKg)} kg × ${x.repeticoes} · ${x.unilateral?'unilateral':'bilateral'}`)},
  exInfo:v=>{S.modal={tipo:'exinfo',nome:v,aba:'Visão geral',edit:false};render();const sh=document.querySelector('#modalRoot .sheet');if(sh)sh.scrollTop=0},
  exInfoAba:v=>{if(S.modal)S.modal.aba=v;render()},
- exInfoEdit:()=>{const M=S.modal,m=midiaDe(M.nome)||{};Object.assign(M,{edit:true,gif:m.gif||'',assetId:m.assetId||'',dica:m.dica||'',sec:m.sec||'',up:false});render()},
+ exInfoEdit:()=>{if(!isAdmin())return;const M=S.modal,m=midiaDe(M.nome)||{};Object.assign(M,{edit:true,gif:m.gif||'',assetId:m.assetId||'',dica:m.dica||'',sec:m.sec||'',up:false});render()},
  mInfoCancel:()=>{S.modal.edit=false;render()},
  mGifRem:()=>{S.modal.gif='';S.modal.assetId='';render()},
- mInfoSave:()=>{const M=S.modal;if(!M||M.up)return;const t=$('#mDica');if(t)M.dica=t.value;const ts=$('#mSec');if(ts)M.sec=ts.value;const md={...(S.extras.midia||{})},dica=(M.dica||'').trim(),sec=(M.sec||'').trim();
+ mInfoSave:()=>{const M=S.modal;if(!M||M.up||!isAdmin())return;const t=$('#mDica');if(t)M.dica=t.value;const ts=$('#mSec');if(ts)M.sec=ts.value;const md={...(S.cat.midia||{})},dica=(M.dica||'').trim(),sec=(M.sec||'').trim();
   if(!M.gif&&!dica&&!sec)delete md[M.nome];else md[M.nome]={gif:M.gif||'',assetId:M.assetId||'',dica,sec,atualizadoEm:new Date().toISOString()};
-  S.extras.midia=md;persistExtras();M.edit=false;render();toast('GIF / dica salvos')},
+  S.cat.midia=md;persistCat();M.edit=false;render();toast('GIF / dica salvos no catálogo')},
  acadAdd:v=>{const el=$(v==='cfg'?'#novaAcadCfg':'#novaAcad'),n=((el&&el.value)||'').trim().replace(/\s+/g,' ');if(!n){toast('Digite o nome da academia');return}
   const ja=academias().find(a=>norm(a)===norm(n));
   if(!ja){S.extras.academias=[...academiasCustom(),n];persistExtras()}
