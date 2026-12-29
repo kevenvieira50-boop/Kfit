@@ -192,6 +192,15 @@ nav.tabs{position:relative;flex:none;left:auto;right:auto;bottom:auto}
 body.semlogin nav.tabs,body.semlogin .top button{display:none}
 .catpen{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bgT);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .catpen:hover{color:var(--red);border-color:var(--red)}
+.gcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.gcard summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}
+.gcard summary::-webkit-details-marker{display:none}
+.gcard summary b{flex:1;font-size:17px}.gcard summary .chev{color:var(--mute);transition:transform .2s;font-size:18px}
+.gcard[open] summary .chev{transform:rotate(90deg)}
+.gcard .gbody{padding:0 16px 16px;line-height:1.55}.gcard .gbody p{margin:0 0 8px}
+.gill{display:block;width:100%;max-width:340px;margin:4px auto 10px;background:var(--s2);border-radius:12px}
+.gtag{display:inline-block;font:700 11px Barlow,sans-serif;letter-spacing:.03em;padding:2px 8px;border-radius:6px;margin-right:4px}
+.gex{font-size:14px;color:var(--mute)}.gex b{color:var(--ink);font-weight:600}
 .optbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin-bottom:6px;background:var(--s2);border:1px solid var(--line);border-radius:12px;text-align:left;cursor:pointer;min-height:48px}
 .linkbtn{background:none;border:0;color:var(--blue);font-size:13px;cursor:pointer;padding:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -779,6 +788,51 @@ function loginHTML(){const A=S.auth,cad=A.modo==='cadastrar';
  <div class="flex" style="gap:10px;align-items:center;margin:14px 0"><span style="flex:1;height:1px;background:var(--line)"></span><span class="small muted">ou</span><span style="flex:1;height:1px;background:var(--line)"></span></div>
  <button class="btn full lg" data-act="auGoogle" ${A.busy?'disabled':''} style="display:flex;align-items:center;justify-content:center;gap:10px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
  </section><p class="small muted" style="text-align:center">Cada conta tem seus próprios dados, separados e privados.</p></div>`}
+
+/* ================= Guia do Iniciante (manual rápido; só leitura, sem banco de dados) ================= */
+/* ilustrações: vista de frente da barra/halter; "dorso" = costas da mão visíveis, "palma" = palma visível (em vermelho) */
+function gMao(x,modo){const f='color-mix(in srgb,var(--ink) 10%,var(--s2))';
+ const luva=`<rect x="${x-17}" y="28" width="34" height="50" rx="13" fill="${f}" stroke="var(--ink)" stroke-width="1.6"/>`;
+ if(modo==='pro')return luva+[0,1,2,3].map(i=>`<circle cx="${x-10.5+i*7}" cy="40" r="2.6" fill="var(--ink)"/>`).join('')+`<rect x="${x-5}" y="60" width="10" height="13" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="${x}" y="96" text-anchor="middle" font-size="10" fill="var(--mute)">dorso</text>`;
+ return luva+`<ellipse cx="${x}" cy="63" rx="11" ry="9" fill="var(--red)" opacity=".85"/>`+[0,1,2,3].map(i=>`<line x1="${x-10.5+i*7}" y1="34" x2="${x-10.5+i*7}" y2="46" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`).join('')+`<text x="${x}" y="96" text-anchor="middle" font-size="10" fill="var(--red)">palma</text>`}
+function gSvg(tipo,lbl){const barra=`<rect x="10" y="49" width="180" height="8" rx="4" fill="var(--mute)"/><rect x="4" y="43" width="8" height="20" rx="2" fill="var(--mute)"/><rect x="188" y="43" width="8" height="20" rx="2" fill="var(--mute)"/>`;
+ let c='';
+ if(tipo==='pronada')c=barra+gMao(62,'pro')+gMao(138,'pro');
+ else if(tipo==='supinada')c=barra+gMao(62,'sup')+gMao(138,'sup');
+ else if(tipo==='mista')c=barra+gMao(62,'pro')+gMao(138,'sup');
+ else{const f='color-mix(in srgb,var(--ink) 10%,var(--s2))';
+  c=[70,130].map((x,i)=>`<rect x="${x-4}" y="18" width="8" height="70" rx="4" fill="var(--mute)"/><rect x="${x-16}" y="12" width="32" height="8" rx="3" fill="var(--mute)"/><rect x="${x-16}" y="86" width="32" height="8" rx="3" fill="var(--mute)"/>
+  <rect x="${x-14}" y="30" width="28" height="46" rx="12" fill="${f}" stroke="var(--ink)" stroke-width="1.6"/><ellipse cx="${i?x-9:x+9}" cy="53" rx="5" ry="12" fill="var(--red)" opacity=".85"/>`).join('')
+  +`<path d="M92 53h16M96 49l-4 4 4 4M104 49l4 4-4 4" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="105" text-anchor="middle" font-size="10" fill="var(--red)">palmas uma de frente para a outra</text>`}
+ return `<svg class="gill" viewBox="0 0 200 110" role="img" aria-label="${esc(lbl)}" style="font-family:Barlow,sans-serif">${c}</svg>`}
+function gCard(tit,corpo,open,extra){return `<details class="gcard"${open?' open':''}><summary>${extra||''}<b>${tit}</b><span class="chev" aria-hidden="true">›</span></summary><div class="gbody">${corpo}</div></details>`}
+const gTag=(t,c)=>`<span class="gtag" style="background:color-mix(in srgb,${c} 18%,transparent);color:${c}">${t}</span>`;
+function vGuia(){const aba=S.guiaAba||'Pegadas';
+ const voltar=`<div class="row" style="margin:0 0 10px;align-items:center"><button class="btn" data-act="guiaFechar" style="min-height:40px;padding:8px 14px">← Treino</button></div>`;
+ const tabs=`<div class="rtabs" style="margin-bottom:14px">${['Pegadas','Séries','Termos'].map(k=>`<button class="rtab ${k===aba?'act':''}" data-act="guiaAba" data-v="${k}">${k}</button>`).join('')}</div>`;
+ let corpo='';
+ if(aba==='Pegadas')corpo=`<p class="small muted" style="margin:0 0 12px">Como as mãos seguram a barra, o halter ou o puxador. A pegada muda quais músculos trabalham mais e o conforto das articulações. Nos desenhos, o vermelho mostra a palma.</p>`
+  +gCard('Pronada',`${gSvg('pronada','Pegada pronada: as duas mãos com o dorso para frente')}<p>Palmas voltadas <b>para frente ou para baixo</b>; você vê o dorso das mãos.</p><p class="gex"><b>Exemplos:</b> puxada alta, rosca inversa, remada curvada pronada, levantamento terra (cargas leves e médias).</p><p class="gex">Costuma recrutar mais a parte de cima das costas e o antebraço.</p>`,true)
+  +gCard('Supinada',`${gSvg('supinada','Pegada supinada: as duas palmas visíveis')}<p>Palmas voltadas <b>para você ou para cima</b>.</p><p class="gex"><b>Exemplos:</b> rosca direta, puxada supinada, remada supinada.</p><p class="gex">Coloca o bíceps em posição mais forte, por isso ajuda bastante nas puxadas.</p>`)
+  +gCard('Neutra',`${gSvg('neutra','Pegada neutra: palmas uma de frente para a outra')}<p>Palmas <b>uma de frente para a outra</b>, polegares para cima.</p><p class="gex"><b>Exemplos:</b> rosca martelo, remada com triângulo, puxada com triângulo, supino com halteres em pegada neutra.</p><p class="gex">Geralmente é a mais confortável para punhos e ombros.</p>`)
+  +gCard('Mista / alternada',`${gSvg('mista','Pegada mista: uma mão com o dorso para frente e a outra com a palma visível')}<p>Uma mão <b>pronada</b> e a outra <b>supinada</b>. Impede a barra de rolar, então ajuda a segurar cargas altas.</p><p class="gex"><b>Uso típico:</b> levantamento terra com carga alta.</p><p class="gex" style="color:var(--yel)">Cuidado: o braço supinado fica mais exposto. Alterne qual mão fica supinada entre as séries ou os treinos para não desequilibrar.</p>`);
+ else if(aba==='Séries')corpo=`<p class="small muted" style="margin:0 0 12px">No KFit cada série tem uma categoria. Ela muda o descanso automático e quais séries contam nos recordes e na evolução.</p>`
+  +gCard('Aquecimento',`<p>Carga <b>leve</b>, só para preparar articulações e músculos para o movimento. Não deve cansar.</p><p class="gex">Ex.: 1 a 2 séries com ~40–50% da carga de trabalho, reps fáceis. Use a <b>Calculadora → Aquecimento</b> do KFit para sugerir as cargas.</p>`,true,gTag('A',CATCOL['Aquecimento']))
+  +gCard('Preparatória',`<p>Carga <b>intermediária</b>, geralmente 1 a 2 séries, para "acordar" o corpo antes do peso principal.</p><p class="gex">Ex.: ~70–80% da carga de trabalho, poucas reps, sem chegar perto da falha.</p>`,false,gTag('P',CATCOL['Preparatória']))
+  +gCard('Válida',`<p>A <b>série de trabalho</b> de verdade: técnica firme e esforço próximo do planejado.</p><p class="gex">Só as válidas entram nos <b>recordes</b>, no selo de <b>PR</b>, na <b>evolução de carga</b> e no total de séries válidas das fichas.</p>`,false,gTag('V',CATCOL['Válida']))
+  +gCard('RIR · repetições na reserva',`<p>Quantas repetições você <b>ainda conseguiria fazer</b> até a falha quando parou a série.</p>
+   <div class="g2" style="margin:8px 0">${[['0','falha total, não sairia mais nenhuma'],['1','sobrou ~1 rep'],['2','sobraram ~2 reps'],['3+','sobraram 3 ou mais']].map(([k,t])=>`<div class="stat"><div class="v" style="font-size:22px">RIR ${k}</div><div class="h">${t}</div></div>`).join('')}</div>
+   <p class="gex">No KFit, marque o RIR nas séries válidas (é opcional). Ele aparece no histórico e no card de referência.</p>`);
+ else corpo=`<p class="small muted" style="margin:0 0 12px">Palavras que aparecem nas fichas, nos métodos e nas telas do KFit.</p>`
+  +gCard('Unilateral × bilateral',`<p><b>Unilateral:</b> um lado por vez (ex.: remada serrote, elevação lateral um braço). <b>Bilateral:</b> os dois lados juntos (ex.: supino com barra).</p><p class="gex" style="color:var(--yel)">No KFit, na série unilateral você digita a carga <b>de um lado só</b>. O volume já conta os dois lados.</p>`,true)
+  +gCard('Biset',`<p><b>Dois exercícios em sequência, sem descanso entre eles.</b> Descansa só depois de terminar os dois.</p><p class="gex">No KFit, escolha um método "Biset" e informe o 2º exercício; os dois são salvos juntos.</p>`)
+  +gCard('Dropset',`<p>Faça a série, <b>reduza a carga</b> e continue <b>imediatamente</b>, sem descansar. Repita a redução mais uma ou duas vezes.</p><p class="gex">No KFit, a série válida de dropset tem 3 etapas, cada uma com carga menor que a anterior.</p>`)
+  +gCard('Amplitude e cadência',`<p><b>Amplitude:</b> o caminho completo do movimento que você consegue fazer com controle.</p><p><b>Cadência:</b> controle a <b>descida</b> (fase excêntrica, ~2–3 s) e suba com firmeza. Sem roubar com impulso ou balanço do corpo.</p>`)
+  +gCard('Descanso',`<p>O cronômetro do KFit <b>dispara sozinho</b> quando você salva a série:</p>
+   <div class="g3" style="margin:8px 0">${[['Aquecimento','Aquecimento'],['Preparatória','Preparatória'],['Válida','Válidas']].map(([c,l])=>`<div class="stat"><div class="k" style="color:${CATCOL[c]}">${l}</div><div class="v">${descansoDe(c)}s</div></div>`).join('')}</div>
+   <p class="gex">Ajuste esses tempos em <button class="linkbtn" data-act="go" data-v="config" style="padding:0">Configurações → Descanso automático</button>.</p>`);
+ return `${voltar}<h1>Guia do Iniciante</h1><p class="sub">Manual rápido de academia · toque num tópico para abrir</p>${tabs}${corpo}
+ <p class="small muted" style="margin:14px 0 0">Conteúdo educativo geral. Na dúvida sobre técnica ou carga, peça orientação a um profissional de educação física.</p>`}
 
 function loadLast(ex,date){
  const e=S.indice.exercicios[ex],L=idxLocais(e),livre=isLivre(ex),aca=S.tf.academia||S.perfil.academiaPadrao,maq=(S.tf.maquina||'').trim();
@@ -1420,9 +1474,10 @@ function vTreino(){
  const ops=uniq([...catalogo(tf.grupo),...extra,...(S.day?S.day.series.filter(s=>s.grupoMuscular===tf.grupo).map(s=>s.nomeExercicio):[])]).sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
  if(nome&&diasCol){loadLast(nome,S.date);prBase(nome,tf.academia||S.perfil.academiaPadrao,(tf.maquina||'').trim(),S.date).catch(()=>{})}
  const timer=`<section class="card timer" id="timer"><div class="tfill"></div><div class="trow"><span class="tval num">0:00</span><div class="chips" style="margin-left:auto">${[30,60,90,120].map(s=>`<button class="chip ${tf.descanso===s?'act':''}" data-act="tset" data-v="${s}">${s}s</button>`).join('')}<button class="chip stop" data-act="tstop" aria-label="Parar cronômetro" hidden>✕</button></div></div><p class="hint">Dispara sozinho ao salvar a série: ${descansoDe('Aquecimento')}s após aquecimento · ${descansoDe('Preparatória')}s após preparatória · ${descansoDe('Válida')}s entre válidas.</p></section>`;
+ if(S.guiaView)return vGuia();
  if(S.libView)return vBiblioteca();
  if(S.recView)return vRecordes();
- if(!S.exAberto)return `<div class="row" style="margin:0;align-items:center"><h1 style="margin:0">Treino</h1><div class="flex" style="gap:8px;flex:none"><button class="btn" data-act="libAbrir" style="min-height:40px;padding:8px 14px;flex:none">Exercícios</button><button class="btn" data-act="recAbrir" style="min-height:40px;padding:8px 14px;flex:none;display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Recordes</button></div></div>
+ if(!S.exAberto)return `<div class="row" style="margin:0;align-items:center;flex-wrap:wrap"><h1 style="margin:0">Treino</h1><div class="flex" style="gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-act="guiaAbrir" aria-label="Guia do Iniciante" style="min-height:40px;padding:8px 12px;flex:none;display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M10.5 8.5a2 2 0 1 1 2.5 1.9c-.6.2-1 .7-1 1.3v.3M12 14.5h.01"/></svg>Guia</button><button class="btn" data-act="libAbrir" style="min-height:40px;padding:8px 14px;flex:none">Exercícios</button><button class="btn" data-act="recAbrir" style="min-height:40px;padding:8px 14px;flex:none;display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Recordes</button></div></div>
  <p class="sub">Registro de séries e progressão de carga</p>${dateNav()}
  ${sessaoCard()}
  ${timer}
@@ -1710,6 +1765,9 @@ const acts={
  combosGer:()=>{S.modal={tipo:'combos'};render()},
  refTab:v=>{S.refTab.aba=v;render()},
  tema:v=>{if(!TEMAS[v])return;S.extras.tema=v;try{localStorage.setItem('dp_tema',JSON.stringify(v))}catch(e){}aplicaTema();persistExtras();render();toast(`Tema ${TEMAS[v].n} aplicado`)},
+ guiaAbrir:()=>{S.guiaView=true;S.libView=null;S.recView=false;render();topo()},
+ guiaFechar:()=>{S.guiaView=false;render();topo()},
+ guiaAba:v=>{S.guiaAba=v;render();topo()},
  libAbrir:()=>{S.libView={g:'',q:''};render();topo()},
  libFechar:()=>{S.libView=null;render();topo()},
  libAdd:()=>{if(!isAdmin()||!S.libView||!S.libView.g)return;const el=$('#libNovo'),n=((el&&el.value)||'').trim().replace(/\s+/g,' ');if(!n){toast('Digite o nome do exercício');return}
