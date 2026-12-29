@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111214">
-<meta name="description" content="Registro de treinos, cargas, alimentação, água e evolução — App Fitness.">
+<meta name="description" content="Registro de treinos, cargas, alimentação, água e evolução — KFit.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -30,7 +30,7 @@ html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:var(--bgT);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{font:700 21px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px}.brand b{color:var(--red)}
+.brand{font:700 21px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;display:flex;align-items:center;gap:8px}.brand img{width:28px;height:28px;border-radius:7px;display:block;flex:none;object-fit:cover}.brand b{color:var(--red)}
 .cfg{background:none;border:0;color:var(--mute);width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 main{max-width:720px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 h1{font:700 36px/1.05 'Barlow Condensed',sans-serif;margin:0 0 2px;text-wrap:balance}
@@ -208,7 +208,7 @@ body.semlogin nav.tabs,body.semlogin .top button{display:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">App <b>Fitness</b></div><button class="cfg" data-act="go" data-v="config" aria-label="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header class="top"><div class="brand"><img src="icons/icon-192.png" alt="KFit" width="28" height="28"><span>K<b>Fit</b></span></div><button class="cfg" data-act="go" data-v="config" aria-label="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="scroller"><main id="app"><div class="center"><div class="spin"></div>Carregando seus dados…</div></main></div>
 <nav class="tabs"><div>
 <button data-act="go" data-v="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Início</button>
@@ -674,7 +674,7 @@ async function exportCsv(tipo){toast('Gerando arquivo…');let dias;
  else{L=[['Data','Hora','Refeição','Alimento','Quantidade','Medida','Proteína (g)','Carboidratos (g)','Gorduras (g)','Calorias (kcal)']];
   dias.forEach(d=>{[...d.refeicoes].sort(byTs).forEach(x=>L.push([d.data,x.timestamp?hm(x.timestamp):'',x.tipoRefeicao==='Jantar/Pós'?'Jantar':x.tipoRefeicao,x.nomeAlimento,x.unidade?`${nb(x.qtd)} ${x.unidade}`:nb(x.gramas),x.medida||'g',nb(x.proteina),nb(x.carboidratos),nb(x.gorduras),nb(x.calorias)]));
    if(d.agua&&d.agua.ml>0)L.push([d.data,'','Água','Água (total do dia)',nb(d.agua.ml),'ml','','','',''])})}
- const txt=L.map(r=>r.map(q).join(';')).join('\r\n'),fn=`app-fitness-${tipo}-${today()}.csv`;
+ const txt=L.map(r=>r.map(q).join(';')).join('\r\n'),fn=`kfit-${tipo}-${today()}.csv`;
  if(L.length<2){toast('Nenhum registro para exportar.');return}
  if(dlCap){try{await dlCap.save({filename:fn,data:new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'})});toast(`Arquivo pronto · ${L.length-1} linhas`);return}catch(e){if(e&&e.code==='declined')return}}
  try{await navigator.clipboard.writeText(txt);toast('CSV copiado. Cole numa planilha.')}catch(e){S.csvFb={fn,txt};render();setTimeout(()=>{const el=$('#csvFb');el&&el.scrollIntoView({behavior:'smooth',block:'center'})},60)}}
@@ -774,8 +774,8 @@ async function carregaRecEx(M){const e=S.indice.exercicios[M.nome];const ds=[...
 function authMsg(e){const c=(e&&e.code)||'';return({'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'Não existe conta com este e-mail. Toque em Criar conta.','auth/invalid-email':'E-mail inválido.','auth/email-already-in-use':'Este e-mail já tem conta. Use Entrar.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/missing-password':'Digite a senha.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/network-request-failed':'Sem internet. Verifique a conexão.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/unauthorized-domain':'Este domínio não está autorizado no Firebase (Authentication → Configurações → Domínios autorizados).','auth/operation-not-allowed':'Este método de login não está ativado no Firebase (Authentication → Método de login).'})[c]??'Não foi possível entrar agora. Tente de novo.'}
 function loginHTML(){const A=S.auth,cad=A.modo==='cadastrar';
  return `<div style="max-width:420px;margin:6vh auto 0">
- <div style="text-align:center;margin-bottom:22px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--s2)"/><g fill="var(--red)"><rect x="10" y="22" width="6" height="20" rx="2"/><rect x="17" y="17" width="7" height="30" rx="2"/><rect x="40" y="17" width="7" height="30" rx="2"/><rect x="48" y="22" width="6" height="20" rx="2"/><rect x="24" y="29" width="16" height="6" rx="2"/></g></svg>
- <h1 style="margin:10px 0 4px">App <span style="color:var(--red)">Fitness</span></h1><p class="sub" style="margin:0">Treinos, cargas, alimentação e evolução num só lugar</p></div>
+ <div style="text-align:center;margin-bottom:22px"><img src="icons/icon-192.png" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:16px;display:block;margin:0 auto;object-fit:cover">
+ <h1 style="margin:10px 0 4px">K<span style="color:var(--red)">Fit</span></h1><p class="sub" style="margin:0">Treinos, cargas, alimentação e evolução num só lugar</p></div>
  <section class="card" style="padding:18px">
  <div class="rtabs" style="margin-bottom:14px">${[['entrar','Entrar'],['cadastrar','Criar conta']].map(([k,l])=>`<button class="rtab ${A.modo===k?'act':''}" data-act="auModo" data-v="${k}">${l}</button>`).join('')}</div>
  <form id="auForm" novalidate>
@@ -867,6 +867,67 @@ function dietaCalc(Q){const kgv=dec(Q.peso),alt=+Q.alt,id=idade(Q.nasc,today());
  const tot=soma();
  return{geradoEm:new Date().toISOString(),entradas:{obj:Q.obj,refs:Q.refs,prot:PROT,carb:CARB,restr:(Q.restr||'').trim().slice(0,300),peso:kgv,altura:alt,idade:id,sexo:Q.sexo,nivel:Q.nivel},
   gasto:{tmb,neat,tef,total:gasto,ajuste:O.aj,pesoRef:pRef},metas:{kcal,prot,carb,gord,agua},refeicoes,total:{kcal:Math.round(tot.kcal),p:r1(tot.p),c:r1(tot.c),gd:r1(tot.gd)}}}
+/* PDF do plano: logo como Base64 com fallback, nunca trava o download */
+function logoB64(){return new Promise(ok=>{let fim=false;const done=v=>{if(!fim){fim=true;ok(v)}};setTimeout(()=>done(null),3000);
+ try{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth||192;c.height=im.naturalHeight||192;c.getContext('2d').drawImage(im,0,0,c.width,c.height);done(c.toDataURL('image/png'))}catch(e){done(null)}};im.onerror=()=>done(null);im.src='icons/icon-192.png'}catch(e){done(null)}})}
+const pdfT=t=>String(t??'').replace(/≈/g,'~').replace(/→/g,'->').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
+function dietaPdfDoc(pl,logo){const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=14,RED=[228,87,46],INK=[33,35,40],GR=[110,114,122];
+ const M_=pl.metas,E=pl.entradas,G=pl.gasto,O=OBJETIVOS[E.obj]||{n:E.obj};
+ doc.setProperties({title:'Plano Alimentar Sugerido - KFit',author:'KFit'});
+ doc.setFillColor(...RED);doc.rect(0,0,W,26,'F');
+ let tx=M;if(logo){try{doc.setFillColor(255,255,255);doc.roundedRect(M-0.6,4.4,17.2,17.2,3.2,3.2,'F');doc.addImage(logo,'PNG',M,5,16,16);tx=M+21}catch(e){tx=M}}
+ doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('Plano Alimentar Sugerido — KFit',tx,13.5);
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('Metas diárias estimadas e cardápio de exemplo',tx,19.5);
+ doc.setTextColor(...INK);doc.setFontSize(10.5);
+ const sub=[S.perfil.nome,O.n,`${E.refs} refeições por dia`,`gerado em ${br((pl.geradoEm||today()).slice(0,10))}`].filter(Boolean).join('  ·  ');
+ doc.text(doc.splitTextToSize(pdfT(sub),W-2*M),M,34);
+ doc.setFontSize(8.5);doc.setTextColor(...GR);
+ doc.text(pdfT(`${E.sexo}, ${E.idade} anos, ${kg(E.peso)} kg, ${E.altura} cm, trabalho ${String(E.nivel).toLowerCase()}`),M,39.5);
+ // metas em destaque
+ let y=45;const cards=[['Calorias',fmt(M_.kcal),'kcal/dia',RED],['Proteína',M_.prot+' g',`${r1(M_.prot/G.pesoRef)} g/kg`,RED],['Carboidratos',M_.carb+' g','restante das kcal',[196,140,20]],['Gorduras',M_.gord+' g','~0,8 g/kg',[120,90,200]],['Água',fmt(M_.agua/1000,2)+' L','por dia',[40,120,210]]];
+ const gap=3,cw=(W-2*M-gap*4)/5,ch=22;
+ cards.forEach(([l,v,d,c],i)=>{const x=M+i*(cw+gap);doc.setDrawColor(222);doc.setFillColor(248,248,249);doc.roundedRect(x,y,cw,ch,2.5,2.5,'FD');doc.setFillColor(...c);doc.rect(x+3,y,cw-6,1.1,'F');
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GR);doc.text(l,x+3.5,y+6.5);
+  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...INK);doc.text(pdfT(v),x+3.5,y+14);
+  doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...GR);doc.text(pdfT(d),x+3.5,y+19)});
+ y+=ch+5;
+ const head={fillColor:INK,textColor:255,fontStyle:'bold'},foot={fillColor:[240,240,242],textColor:INK,fontStyle:'bold'};
+ doc.autoTable({startY:y,margin:{left:M,right:M,bottom:30},theme:'grid',styles:{fontSize:8.5,cellPadding:1.7,textColor:INK,lineColor:[225,225,228]},headStyles:head,footStyles:foot,
+  head:[['Como as calorias foram estimadas','kcal/dia']],
+  body:[['Metabolismo basal (TMB, Mifflin-St Jeor)',fmt(G.tmb)],[`NEAT (atividade do dia a dia, trabalho ${String(E.nivel).toLowerCase()})`,fmt(G.neat)],['TEF (digestão, ~10%)',fmt(G.tef)],['Gasto estimado sem treino',fmt(G.total)],[`Ajuste do objetivo (${O.n})`,(G.ajuste>0?'+':'')+fmt(G.ajuste)]],
+  foot:[['Meta de calorias',fmt(M_.kcal)]],columnStyles:{1:{halign:'right',cellWidth:32}},
+  didParseCell:h=>{if(h.section==='body'&&h.row.index===3)h.cell.styles.fontStyle='bold'}});
+ y=doc.lastAutoTable.finalY+3;doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...GR);
+ const nota=doc.splitTextToSize(pdfT(`Proteína e gordura calculadas sobre ${kg(G.pesoRef)} kg${G.pesoRef<E.peso?' (peso de referência pelo IMC 25)':''}. Água ~35 ml por kg de peso. Dias de treino gastam a mais o que o relógio registrar.`),W-2*M);
+ doc.text(nota,M,y+3);y+=3+nota.length*3.4+3;
+ if(E.restr){doc.setFontSize(9);const L=doc.splitTextToSize(pdfT(E.restr),W-2*M-10),bh=9+L.length*4.2;
+  doc.setDrawColor(228,200,120);doc.setFillColor(253,248,233);doc.roundedRect(M,y,W-2*M,bh,2,2,'FD');
+  doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.text('Lembrete - restrições / não gosta',M+5,y+5.5);
+  doc.setFont('helvetica','normal');doc.setTextColor(70);doc.text(L,M+5,y+10.5);y+=bh+5}
+ // refeições
+ const body=[];pl.refeicoes.forEach(r=>{body.push([{content:`${rot(r.tipo)}   ~${fmt(r.kcal)} kcal`,colSpan:6,styles:{fillColor:[252,236,230],textColor:[160,55,25],fontStyle:'bold'}}]);
+  r.itens.forEach(x=>body.push([x.nome,pdfT(x.txt),fmt(x.kcal),fmt(x.p,1),fmt(x.c,1),fmt(x.gd,1)]));
+  if(/Almoço|Jantar/.test(r.tipo))body.push([{content:'+ salada e legumes à vontade',colSpan:6,styles:{fontStyle:'italic',textColor:GR}}])});
+ const T=pl.total;
+ doc.autoTable({startY:y,margin:{left:M,right:M,bottom:30},theme:'grid',styles:{fontSize:8.8,cellPadding:1.8,textColor:INK,lineColor:[225,225,228],overflow:'linebreak'},headStyles:head,footStyles:foot,
+  head:[['Refeição / alimento','Quantidade','kcal','Prot. (g)','Carb. (g)','Gord. (g)']],body,
+  foot:[['Total estimado do cardápio','',fmt(T.kcal),fmt(T.p),fmt(T.c),fmt(T.gd)]],
+  columnStyles:{0:{cellWidth:62},1:{cellWidth:48},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'}},
+  didParseCell:h=>{if((h.section==='head'||h.section==='foot')&&h.column.index>=2)h.cell.styles.halign='right'}});
+ y=doc.lastAutoTable.finalY+3;doc.setFontSize(7.5);doc.setTextColor(...GR);
+ if(y+6<H-30)doc.text(pdfT('Quantidades arredondadas para facilitar o preparo; por isso o total difere um pouco das metas. Pesos de alimentos já cozidos/prontos.'),M,y+3);
+ // rodapé em todas as páginas
+ doc.setFont('helvetica','bold');doc.setFontSize(7.5);const n=doc.getNumberOfPages(),av=doc.splitTextToSize(DIETA_AVISO,W-2*M-8);
+ for(let i=1;i<=n;i++){doc.setPage(i);const fy=H-24;doc.setDrawColor(228,200,120);doc.setFillColor(253,248,233);doc.roundedRect(M,fy,W-2*M,5+av.length*3.5,1.5,1.5,'FD');
+  doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(120,90,10);doc.text(av,M+4,fy+4.2);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130);doc.text(`KFit · página ${i} de ${n}`,W-M,H-7,{align:'right'});doc.setFillColor(...RED);doc.rect(0,H-2.5,W,2.5,'F')}
+ doc.setTextColor(0);return doc.output('blob')}
+async function baixarDietaPdf(){const pl=S.dieta.prev||S.perfil.planoSugerido;if(!pl){toast('Gere a sugestão primeiro.');return}
+ if(!dlCap){toast('Este app não salva arquivos aqui. Abra no navegador.');return}
+ toast('Montando o PDF…');
+ try{await ensurePdf()}catch(e){toast('Não foi possível carregar o gerador de PDF. Verifique a internet.');return}
+ const logo=await logoB64();let blob;try{blob=dietaPdfDoc(pl,logo)}catch(e){try{blob=dietaPdfDoc(pl,null)}catch(e2){console.error(e2);toast('Erro ao montar o PDF.');return}}
+ try{await dlCap.save({filename:`kfit-plano-alimentar-${today()}.pdf`,data:blob});toast('PDF da dieta pronto')}catch(e){if(e&&e.code==='host_unavailable')toast('Este app não salva arquivos. Abra no navegador.');else if(e&&e.code!=='declined')toast('Não foi possível salvar o PDF agora.')}}
 function vPlanoDieta(){const voltar=`<div class="row" style="margin:0 0 10px;align-items:center"><button class="btn" data-act="dietaFechar" style="min-height:40px;padding:8px 14px">← Nutrição</button></div>`;
  const pl=S.dieta.prev||(!S.dieta.form&&S.perfil.planoSugerido)||null;
  if(pl){const M=pl.metas,E=pl.entradas,G=pl.gasto,salvo=!S.dieta.prev;
@@ -883,6 +944,7 @@ function vPlanoDieta(){const voltar=`<div class="row" style="margin:0 0 10px;ali
   <section class="card"><div class="row" style="margin:0"><b>Total do cardápio</b><b class="num" style="font-size:18px">${fmt(pl.total.kcal)} kcal</b></div><p class="small muted num" style="margin:4px 0 0">P ${fmt(pl.total.p)} g · C ${fmt(pl.total.c)} g · G ${fmt(pl.total.gd)} g · quantidades arredondadas, por isso diferem um pouco das metas.</p></section>
   ${avisoCard()}
   <button class="btn pri full lg" data-act="dietaAplicar">${salvo?'Aplicar metas no app de novo':'Aplicar metas no app'}</button>
+  <button class="btn full mt" data-act="dietaPdf" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Baixar PDF da dieta</button>
   <p class="small muted" style="text-align:center;margin:6px 0 10px">Atualiza suas metas de calorias, proteína e água e salva esta sugestão no seu perfil.</p>
   <button class="btn full" data-act="dietaRefazer">Refazer questionário</button>`}
  const Q=S.dieta.q,chip=(k,act,v,on)=>`<button class="chip ${on?'act':''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}">${on?'✓ ':''}${esc(k)}</button>`;
@@ -1130,7 +1192,7 @@ function gruposResumo(dias){const m={};GRUPOS.forEach(g=>m[g]={grupo:g,exercicio
  const arr=Object.values(m).map(x=>({...x,dias:x.dias.size}));const tot=arr.reduce((a,x)=>a+x.validas,0)||1;
  return arr.map(x=>({...x,pct:x.validas/tot*100})).sort((a,b)=>b.validas-a.validas||b.exercicios-a.exercicios)}
 function relTexto(){const{dias,res}=relData(),I=S.rel.inc,nome=S.perfil.nome||'';const L=[];
- L.push(`*Relatório App Fitness*${nome?' — '+nome:''}`,`Período: ${br(S.rel.ini)} a ${br(S.rel.fim)}`,'');
+ L.push(`*Relatório KFit*${nome?' — '+nome:''}`,`Período: ${br(S.rel.ini)} a ${br(S.rel.fim)}`,'');
  L.push('*Resumo*');resumoLinhas(res).forEach(([k,v])=>L.push(`• ${k}: ${v}`));
  if(S.rel.tipo==='Resumido'){if(S.rel.inc.Treinos){const gr=gruposResumo(dias);L.push('','*Treino por grupo muscular*');gr.forEach(x=>L.push(x.validas||x.exercicios?`• ${x.grupo}: ${x.exercicios} ${x.exercicios===1?'exercício':'exercícios'} · ${x.validas} séries válidas · ${x.dias} ${x.dias===1?'dia':'dias'} (${fmt(x.pct)}%)`:`• ${x.grupo}: não treinado no período`))}return L.join('\n')}
  dias.forEach(d=>{const t=sumM(d.refeicoes),e=energia(d),has=d.series.length||d.refeicoes.length||d.agua.ml>0;
@@ -1152,13 +1214,13 @@ function relPdf(){
  const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14,I=S.rel.inc,{dias,res}=relData(),RED=[228,87,46];
  const head={fillColor:[35,38,43],textColor:255,fontStyle:'bold'},tb={margin:{left:M,right:M},styles:{fontSize:8.5,cellPadding:1.6,overflow:'linebreak'},headStyles:head,theme:'grid'};
  doc.setFillColor(...RED);doc.rect(0,0,W,4,'F');
- doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(S.rel.tipo==='Resumido'?'Relatório resumido':'Relatório de acompanhamento',M,18);
+ doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(S.rel.tipo==='Resumido'?'Relatório resumido':'Relatório de acompanhamento',M,18);doc.setFontSize(11);doc.setTextColor(...RED);doc.text('KFit',W-M,18,{align:'right'});doc.setTextColor(0);
  doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(90);
  doc.text(`${S.perfil.nome?S.perfil.nome+'  ·  ':''}Período: ${br(S.rel.ini)} a ${br(S.rel.fim)}  ·  Gerado em ${br(today())}`,M,25);doc.setTextColor(0);
  doc.autoTable({...tb,startY:30,head:[['Resumo do período','']],body:resumoLinhas(res).map(([k,v])=>[k,v.replace(/→/g,'->')]),columnStyles:{0:{cellWidth:55,fontStyle:'bold'}}});
  let y=doc.lastAutoTable.finalY+8;
  if(S.rel.tipo==='Resumido'){if(I.Treinos){const gr=gruposResumo(dias);doc.autoTable({...tb,startY:y,head:[['Grupo muscular','Exercícios','Séries válidas','Séries totais','Dias','Volume (kg)','% das válidas']],body:gr.map(x=>[x.grupo,x.exercicios,x.validas,x.series,x.dias,kg(x.volume),x.validas?fmt(x.pct)+'%':'não treinado']),columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}}})}
-  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130);doc.text(`App Fitness · página ${i} de ${n}`,W-M,292,{align:'right'});doc.setTextColor(0)}return doc.output('blob')}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130);doc.text(`KFit · página ${i} de ${n}`,W-M,292,{align:'right'});doc.setTextColor(0)}return doc.output('blob')}
  const need=h=>{if(y+h>282){doc.addPage();y=16}};
  dias.forEach(d=>{const t=sumM(d.refeicoes),e=energia(d),has=d.series.length||d.refeicoes.length||d.agua.ml>0||d.treinoKcal;
   need(18);doc.setFillColor(240,238,234);doc.rect(M,y-5,W-2*M,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);
@@ -1170,7 +1232,7 @@ function relPdf(){
   if(I.Treinos&&d.series.length){need(14);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Treino · ${uniq(d.series.map(s=>s.academia)).join(', ')} · ${d.series.length} séries · volume ${kg(vol(d.series))} kg${sessoes(d).length?' · duração '+durTxt(treinoMs(d)):''}`,M,y+3);doc.setFont('helvetica','normal');
    doc.autoTable({...tb,startY:y+5,head:[['Exercício','Grupo','Método','Séries (kg × reps)','Volume']],body:exResumo([...d.series].sort(byTs)).map(x=>[x.nome,x.grupo,x.metodo,x.series,kg(x.vol)]),columnStyles:{0:{cellWidth:40},1:{cellWidth:24},2:{cellWidth:28},4:{halign:'right',cellWidth:16}}});y=doc.lastAutoTable.finalY+4}
   y+=6});
- const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130);doc.text(`App Fitness · página ${i} de ${n}`,W-M,292,{align:'right'});doc.setTextColor(0)}
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130);doc.text(`KFit · página ${i} de ${n}`,W-M,292,{align:'right'});doc.setTextColor(0)}
  return doc.output('blob');
 }
 async function gerarRelatorio(){const R=S.rel;if(R.ini>R.fim){toast('A data inicial é depois da final');return}
@@ -1848,6 +1910,7 @@ const acts={
   if(!Q.prot.length||!Q.carb.length){Q.erro='Escolha pelo menos uma proteína e um carboidrato.';render();return}
   const c=S.perfil.corpo=S.perfil.corpo||{};c.sexo=Q.sexo;c.nascimento=Q.nasc;c.alturaCm=alt;c.atividade=Q.nivel;c.pesos=c.pesos||{};if(pesoEm(today())!==r1(kgv))c.pesos[today()]=r1(kgv);persist(base,S.perfil);
   S.dieta.prev=dietaCalc({...Q,alt});S.dieta.form=false;render();topo()},
+ dietaPdf:()=>baixarDietaPdf(),
  dietaAplicar:()=>{const pl=S.dieta.prev||S.perfil.planoSugerido;if(!pl)return;const M=pl.metas;
   S.perfil.metas={...S.perfil.metas,aguaMl:M.agua,proteinaG:M.prot,calorias:M.kcal};S.perfil.planoSugerido=clone(pl);persist(base,S.perfil);
   if(S.day&&S.day.data===today()&&S.day.agua.meta!==M.agua)mutateDay(d=>{d.agua.meta=M.agua});
@@ -1889,8 +1952,8 @@ const acts={
  auReset:async()=>{const A=S.auth,el=$('#auEmail');if(el)A.email=el.value.trim();if(!A.email){A.msg='Digite seu e-mail acima e toque de novo em “Esqueci minha senha”.';render();return}try{await FB.resetSenha(A.email);A.msg='';render();toast('Enviamos um link para redefinir a senha.')}catch(e){A.msg=authMsg(e);render()}},
  sair:async()=>{try{await FB.sair()}catch(e){toast('Não foi possível sair agora.')}},
  bkExp:async()=>{toast('Gerando backup…');try{const [pf,ds,ix,fc,ex]=await Promise.all([base.get(),diasCol.get(),idxRef.get(),fichasCol.get(),extrasRef.get()]);
-  const out={app:'App Fitness',versao:1,exportadoEm:new Date().toISOString(),perfil:pf.exists?pf.data():null,dias:Object.fromEntries(ds.docs.map(d=>[d.id,d.data()])),indice:{treinos:ix.exists?ix.data():null},fichas:Object.fromEntries(fc.docs.map(d=>[d.id,d.data()])),extras:{config:ex.exists?ex.data():null}};
-  await FB.downloads.save({filename:`app-fitness-backup-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})});toast(`Backup pronto · ${ds.docs.length} dias`)}catch(e){toast('Não foi possível gerar o backup.')}},
+  const out={app:'KFit',versao:1,exportadoEm:new Date().toISOString(),perfil:pf.exists?pf.data():null,dias:Object.fromEntries(ds.docs.map(d=>[d.id,d.data()])),indice:{treinos:ix.exists?ix.data():null},fichas:Object.fromEntries(fc.docs.map(d=>[d.id,d.data()])),extras:{config:ex.exists?ex.data():null}};
+  await FB.downloads.save({filename:`kfit-backup-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})});toast(`Backup pronto · ${ds.docs.length} dias`)}catch(e){toast('Não foi possível gerar o backup.')}},
  bkCancel:()=>{S.bk=null;render()},
  bkOk:async()=>{const B=S.bk;if(!B||B.busy)return;B.busy=true;render();const d=B.dados;
   try{const tira=m=>{const o={};Object.entries(m||{}).forEach(([k,v])=>{const x={...v};if(x.gif&&!/^(https:\/\/|gifs\/)/.test(x.gif)){x.gif='';x.assetId=''}if(x.gif||x.dica||x.sec)o[k]=x});return o};
